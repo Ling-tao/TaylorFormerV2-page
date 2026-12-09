@@ -144,18 +144,98 @@
   const featured = samples.desnow.find(item => item.name === 'L__school_night_01744');
   document.getElementById('feature-view').replaceChildren(comparison(featured, {featured: true}));
 
-  const links = [...document.querySelectorAll('nav a')];
-  function updateNavigation() {
-    const selected = sections.filter(section => section.getBoundingClientRect().top <= Math.min(175, innerHeight / 3)).pop();
-    const active = selected ? selected.id : 'top';
-    for (const link of links) {
-      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  const tabBar = document.querySelector('.table-tabs');
+  const tabs = [...tabBar.querySelectorAll('button')];
+  function selectBenchmark(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
     }
   }
+  for (const [index, tab] of tabs.entries()) {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => selectBenchmark(tab));
+    tab.addEventListener('keydown', event => {
+      const destination = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (destination === undefined) return;
+      event.preventDefault();
+      selectBenchmark(tabs[destination]);
+      tabs[destination].focus();
+    });
+  }
+  selectBenchmark(tabs[0]);
+  tabBar.hidden = false;
+
+  const nav = document.getElementById('section-nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  const taskToggle = nav.querySelector('.task-toggle');
+  const resultsGroup = nav.querySelector('.nav-results');
+  const links = [...nav.querySelectorAll('a')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  document.documentElement.classList.add('has-nav');
+
+  function closeMenus() {
+    navToggle.setAttribute('aria-expanded', 'false');
+    taskToggle.setAttribute('aria-expanded', 'false');
+  }
+  for (const toggle of [navToggle, taskToggle]) {
+    toggle.addEventListener('click', () => {
+      const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+      closeMenus();
+      toggle.setAttribute('aria-expanded', String(!wasOpen));
+    });
+  }
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.mast-inner') || event.target.closest('.mast-inner a')) closeMenus();
+  });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.mast-inner')) closeMenus();
+    else if (!resultsGroup.contains(event.target)) taskToggle.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openToggle = [taskToggle, navToggle].find(toggle => toggle.getAttribute('aria-expanded') === 'true');
+    if (openToggle) {
+      closeMenus();
+      openToggle.focus();
+    }
+  });
+  function updateNavigation() {
+    const marker = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
+    let active = targets[0];
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top <= marker) active = target;
+    }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = targets[targets.length - 1];
+    for (const link of links) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    resultsGroup.classList.toggle('within', active.classList.contains('task-row'));
+  }
   let nextFrame = 0;
-  window.addEventListener('scroll', () => {
-    if (!nextFrame) nextFrame = requestAnimationFrame(() => { nextFrame = 0; updateNavigation(); });
-  }, {passive: true});
+  function scheduleNavigationUpdate() {
+    if (nextFrame) return;
+    nextFrame = requestAnimationFrame(() => {
+      nextFrame = 0;
+      updateNavigation();
+    });
+  }
+  window.addEventListener('scroll', scheduleNavigationUpdate, {passive: true});
+  window.addEventListener('resize', scheduleNavigationUpdate);
+  window.addEventListener('load', scheduleNavigationUpdate);
+  for (const boundary of ['(max-width: 760px)', '(min-width: 1440px)']) {
+    matchMedia(boundary).addEventListener('change', closeMenus);
+  }
   updateNavigation();
 })();

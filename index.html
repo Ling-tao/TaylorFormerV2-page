@@ -7,12 +7,12 @@
   <meta name="description" content="MB-TaylorFormer V2 for the Maple Awards. Explore interactive dehazing, deraining, motion deblurring and desnowing results.">
   <title>MB-TaylorFormer V2 · Maple Awards</title>
   <link rel="icon" href="mark.svg?v=maple2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=maple2">
+  <link rel="stylesheet" href="style.css?v=maple3">
   <script defer src="showcase-data.js"></script>
-  <script defer src="gallery.js?v=maple2"></script>
+  <script defer src="gallery.js?v=maple3"></script>
 </head>
 <body>
-  <a class="skip" href="#dehaze">Skip to task comparisons</a>
+  <a class="skip" href="#results">Skip to task comparisons</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="previous-icon" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
     <symbol id="next-icon" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
@@ -22,7 +22,25 @@
   </svg>
   <header class="masthead"><div class="wrap mast-inner">
     <a class="brand" href="#top"><img src="mark.svg?v=maple2" width="29" height="29" alt="">Maple Awards</a>
-    <nav aria-label="Sections"><a href="#top" aria-current="location">Overview</a><a href="#dehaze">Dehazing</a><a href="#derain">Deraining</a><a href="#deblur">Deblurring</a><a href="#desnow">Desnowing</a></nav>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="section-nav">Sections <span class="chevron" aria-hidden="true"></span></button>
+    <nav id="section-nav" aria-label="Sections">
+      <ul class="nav-main">
+        <li><a href="#top" aria-current="location">Overview</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#method">Method</a></li>
+        <li class="nav-results">
+          <a href="#results">Results</a><button type="button" class="task-toggle" aria-label="Result tasks" aria-expanded="false" aria-controls="result-links"><span class="chevron" aria-hidden="true"></span></button>
+          <ul id="result-links">
+            <li><a href="#dehaze">Dehazing</a></li>
+            <li><a href="#derain">Deraining</a></li>
+            <li><a href="#deblur">Motion deblurring</a></li>
+            <li><a href="#desnow">Desnowing</a></li>
+          </ul>
+        </li>
+        <li><a href="#table">Table</a></li>
+      </ul>
+    </nav>
   </div></header>
   <main id="top">
     <section class="intro wrap" aria-labelledby="project"><h1 id="project">MB-TaylorFormer <em>V2</em></h1>
@@ -44,8 +62,36 @@
         </div>
       </div>
     </section>
-    <div class="results-area"><div class="wrap">
-      <div class="results-heading"><div><p class="eyebrow">Selected results</p><h2>Restoration by task</h2></div><p>Drag to compare. Expand a scene for a closer look.</p></div>
+    <section id="highlights" class="paper-section wrap" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Highlights</h2>
+      <div class="highlight-grid">
+        <article><h3>Several scales, one image</h3><p>Parallel branches see the same scene through different receptive fields, combining fine textures with the larger structures around them.</p></article>
+        <article><h3>Image-wide attention</h3><p>Taylor-expanded attention connects distant pixels. At a fixed channel width, its cost grows linearly with the number of image positions.</p></article>
+        <article><h3>Three model sizes</h3><p>The B, L and XL variants use 2.63M, 7.29M and 16.26M parameters, respectively. All three share the same restoration architecture.</p></article>
+      </div>
+    </section>
+    <section id="abstract" class="paper-section wrap" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>Restoring a blurred edge or a texture hidden by haze can require information from distant parts of an image. Standard softmax attention gives a Transformer access to that context, but its cost grows quadratically with the number of image positions.</p>
+        <p>MB-TaylorFormer V2 approximates softmax with a first-order Taylor expansion and estimates the remaining higher-order terms through a norm-preserving mapping. Parallel branches then combine features from small and large receptive fields. The paper evaluates this design on dehazing, deraining, motion deblurring, desnowing and denoising.</p>
+      </div>
+    </section>
+    <section id="method" class="paper-section" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title">Method</h2>
+        <p>MB-TaylorFormer V2 restores an image with a multi-branch encoder–decoder. At each scale, depthwise separable deformable convolutions embed image patches with different receptive fields. Parallel Transformer branches process these features, then fuse them to combine fine detail with wider spatial context.</p>
+        <figure class="method-figure">
+          <a href="figures/method-architecture.webp" aria-label="Open the full-resolution MB-TaylorFormer V2 architecture diagram">
+            <img src="figures/method-architecture.webp" width="2400" height="1451" loading="lazy" decoding="async" alt="An encoder–decoder links four resolutions with skip connections. Insets show multi-scale patch embedding and the two Taylor attention terms inside each Transformer block.">
+          </a>
+          <figcaption>Figure 2. The full network and its two building blocks, multi-scale patch embedding and Taylor-expanded multi-head self-attention (T-MSA++). <a href="figures/method-architecture.webp">View full resolution</a></figcaption>
+        </figure>
+        <p>T-MSA++ approximates softmax attention with a first-order Taylor expansion. A norm-preserving mapping of queries and keys estimates the higher-order remainder and sharpens attention to strongly related pixels. Grouping the matrix products lets each pixel draw on the whole feature map with attention cost that grows linearly with the number of spatial positions at fixed channel width.</p>
+      </div>
+    </section>
+    <section id="results" class="results-area" aria-labelledby="results-title"><div class="wrap">
+      <div class="results-heading"><h2 id="results-title">Results</h2><p>Drag to compare. Expand a scene for a closer look.</p></div>
       <section id="dehaze" class="task-row" aria-labelledby="dehaze-title">
         <div class="task-head"><div class="task-title"><h3 id="dehaze-title">Dehazing</h3><span class="dataset">SOTS-Outdoor</span></div>
           <div class="pager" role="group" aria-label="Dehazing samples"><span class="page-count" aria-live="polite"></span>
@@ -53,21 +99,21 @@
           <button class="icon-button next" aria-label="Next dehazing samples"><svg class="icon"><use href="#next-icon"/></svg></button></div></div>
         <p class="task-desc">Follow roof tiles, distant towers and tree canopies as contrast returns through the outdoor haze.</p><div class="scenes"></div>
       </section>
-<section id="derain" class="task-row" aria-labelledby="derain-title">
+      <section id="derain" class="task-row" aria-labelledby="derain-title">
         <div class="task-head"><div class="task-title"><h3 id="derain-title">Deraining</h3><span class="dataset">Rain100L</span></div>
           <div class="pager" role="group" aria-label="Deraining samples"><span class="page-count" aria-live="polite"></span>
           <button class="icon-button prev" aria-label="Previous deraining samples"><svg class="icon"><use href="#previous-icon"/></svg></button>
           <button class="icon-button next" aria-label="Next deraining samples"><svg class="icon"><use href="#next-icon"/></svg></button></div></div>
         <p class="task-desc">Look along the bridge arches and rock faces to compare thin rain streaks with the underlying textures.</p><div class="scenes"></div>
       </section>
-<section id="deblur" class="task-row" aria-labelledby="deblur-title">
+      <section id="deblur" class="task-row" aria-labelledby="deblur-title">
         <div class="task-head"><div class="task-title"><h3 id="deblur-title">Motion deblurring</h3><span class="dataset">GoPro</span></div>
           <div class="pager" role="group" aria-label="Motion deblurring samples"><span class="page-count" aria-live="polite"></span>
           <button class="icon-button prev" aria-label="Previous motion deblurring samples"><svg class="icon"><use href="#previous-icon"/></svg></button>
           <button class="icon-button next" aria-label="Next motion deblurring samples"><svg class="icon"><use href="#next-icon"/></svg></button></div></div>
         <p class="task-desc">Inspect shop signs, flower petals and building edges where camera motion has smeared fine detail.</p><div class="scenes"></div>
       </section>
-<section id="desnow" class="task-row" aria-labelledby="desnow-title">
+      <section id="desnow" class="task-row" aria-labelledby="desnow-title">
         <div class="task-head"><div class="task-title"><h3 id="desnow-title">Desnowing</h3><span class="dataset">Snow100K</span></div>
           <div class="pager" role="group" aria-label="Desnowing samples"><span class="page-count" aria-live="polite"></span>
           <button class="icon-button prev" aria-label="Previous desnowing samples"><svg class="icon"><use href="#previous-icon"/></svg></button>
@@ -75,7 +121,108 @@
         <p class="task-desc">Compare the snow particles against rails, flowers and night skies across light, medium and heavy snowfall.</p><div class="scenes"></div>
       </section>
       <noscript>Enable JavaScript to drag the comparison sliders and browse the selected images.</noscript>
-    </div></div>
+    </div></section>
+    <section id="table" class="paper-section wrap" aria-labelledby="table-title">
+      <h2 id="table-title">Table</h2>
+      <p>Benchmark scores from the paper. Higher PSNR and SSIM indicate closer agreement with the reference images.</p>
+      <div class="table-tabs" role="tablist" aria-label="Benchmark tasks" hidden>
+        <button type="button" role="tab" id="tab-dehaze" aria-controls="benchmark-dehaze">Dehazing</button>
+        <button type="button" role="tab" id="tab-derain" aria-controls="benchmark-derain">Deraining</button>
+        <button type="button" role="tab" id="tab-deblur" aria-controls="benchmark-deblur">Motion deblurring</button>
+        <button type="button" role="tab" id="tab-desnow" aria-controls="benchmark-desnow">Desnowing</button>
+      </div>
+      <div class="benchmark-panel" id="benchmark-dehaze">
+        <div class="table-scroll" role="region" aria-label="Dehazing benchmarks" tabindex="0">
+          <table class="benchmark-table">
+            <caption>Dehazing results for selected methods</caption>
+            <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">SOTS-Outdoor</th><th scope="colgroup" colspan="2">SOTS-Indoor</th></tr>
+              <tr><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">FFA-Net</th><td>33.57</td><td>0.984</td><td>36.39</td><td>0.989</td></tr>
+              <tr><th scope="row">ConvIR-B</th><td>39.42</td><td>0.992</td><td>42.72</td><td>0.995</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.09</td><td>0.991</td><td>42.64</td><td>0.994</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-B V2</th><td>37.81</td><td>0.991</td><td>41.00</td><td>0.993</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>39.25</td><td>0.992</td><td>42.84</td><td>0.995</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-source">The paper reports separate results for the outdoor and indoor synthetic test sets. <a href="https://arxiv.org/pdf/2501.04486v2#page=8">Table 2 in the paper (p. 8)</a></p>
+      </div>
+      <div class="benchmark-panel" id="benchmark-derain">
+        <div class="table-scroll" role="region" aria-label="Deraining benchmarks" tabindex="0">
+          <table class="benchmark-table">
+            <caption>Deraining results for selected methods</caption>
+            <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Rain100L</th><th scope="colgroup" colspan="2">Rain100H</th></tr>
+              <tr><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MPRNet</th><td>36.40</td><td>0.965</td><td>30.41</td><td>0.890</td></tr>
+              <tr><th scope="row">SPAIR</th><td>36.93</td><td>0.969</td><td>30.95</td><td>0.892</td></tr>
+              <tr><th scope="row">Restormer</th><td>38.99</td><td>0.978</td><td>31.46</td><td>0.904</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.60</td><td>0.980</td><td>31.28</td><td>0.903</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>39.03</td><td>0.980</td><td>31.57</td><td>0.909</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-source">The paper evaluates one model trained on 13,712 image pairs. PSNR and SSIM are computed on the Y channel. <a href="https://arxiv.org/pdf/2501.04486v2#page=10">Table 4 in the paper (p. 10)</a></p>
+      </div>
+      <div class="benchmark-panel" id="benchmark-deblur">
+        <div class="table-scroll" role="region" aria-label="Motion deblurring benchmarks" tabindex="0">
+          <table class="benchmark-table">
+            <caption>Motion deblurring results for selected methods</caption>
+            <colgroup><col></colgroup>
+            <colgroup span="2"></colgroup>
+            <colgroup span="2"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="colgroup" colspan="2">GoPro</th>
+                <th scope="colgroup" colspan="2">HIDE</th>
+              </tr>
+              <tr>
+                <th scope="col">PSNR (dB)</th><th scope="col">SSIM</th>
+                <th scope="col">PSNR (dB)</th><th scope="col">SSIM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MPRNet</th><td>32.66</td><td>0.959</td><td>30.96</td><td>0.939</td></tr>
+              <tr><th scope="row">Restormer</th><td>32.92</td><td>0.961</td><td>31.22</td><td>0.942</td></tr>
+              <tr><th scope="row">NAFNet</th><td>33.03</td><td>0.961</td><td>31.32</td><td>0.941</td></tr>
+              <tr><th scope="row">DiffIR</th><td>33.20</td><td>0.963</td><td>31.55</td><td>0.947</td></tr>
+              <tr><th scope="row">ConIR-L</th><td>33.28</td><td>0.963</td><td>30.92</td><td>0.937</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-XL V1</th><td>32.95</td><td>0.960</td><td>31.33</td><td>0.942</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-XL V2</th><td>33.24</td><td>0.963</td><td>31.66</td><td>0.946</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-source">The paper evaluates the GoPro-trained XL model on both benchmarks. <a href="https://arxiv.org/pdf/2501.04486v2#page=11">Table 6 in the paper (p. 11)</a></p>
+      </div>
+      <div class="benchmark-panel" id="benchmark-desnow">
+        <div class="table-scroll" role="region" aria-label="Desnowing benchmarks" tabindex="0">
+          <table class="benchmark-table">
+            <caption>Desnowing results for selected methods</caption>
+            <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+            <thead>
+              <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Snow100K</th><th scope="colgroup" colspan="2">SRRS</th></tr>
+              <tr><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">MSP-Former</th><td>33.43</td><td>0.96</td><td>30.76</td><td>0.95</td></tr>
+              <tr><th scope="row">IRNeXt</th><td>33.61</td><td>0.95</td><td>31.91</td><td>0.98</td></tr>
+              <tr><th scope="row">ConvIR-B</th><td>33.92</td><td>0.96</td><td>32.39</td><td>0.98</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>33.79</td><td>0.95</td><td>32.26</td><td>0.98</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>34.01</td><td>0.96</td><td>32.55</td><td>0.98</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-source">The paper reports a single pair of scores for each synthetic snow benchmark. <a href="https://arxiv.org/pdf/2501.04486v2#page=10">Table 5 in the paper (p. 10)</a></p>
+      </div>
+    </section>
   </main>
   <footer><div class="wrap foot-inner"><a class="brand" href="#top"><img src="mark.svg?v=maple2" width="23" height="23" alt="">Maple Awards</a><span>MB-TaylorFormer V2</span><a href="#top">Back to top</a></div></footer>
   <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
