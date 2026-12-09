@@ -6,9 +6,7 @@
   const expandedView = document.getElementById('lightbox-view');
   const closeButton = document.getElementById('close-lightbox');
   const template = document.getElementById('compare-template');
-  const phone = matchMedia('(max-width: 680px)');
-  const tablet = matchMedia('(max-width: 900px)');
-  const starts = new Map();
+  const samplesPerPage = 3;
   let openItem;
   let opener;
 
@@ -105,41 +103,36 @@
   });
   window.addEventListener('resize', fitDialog);
 
-  function pageSize() { return phone.matches ? 1 : tablet.matches ? 2 : 3; }
-  function renderRow(section, start) {
-    const items = samples[section.id];
-    const size = pageSize();
-    start = Math.floor(start / size) * size;
-    starts.set(section.id, start);
-    const end = Math.min(start + size, items.length);
-    const cards = items.slice(start, end).map(item => {
-      const card = document.createElement('figure');
-      card.className = 'scene';
-      const caption = document.createElement('figcaption');
-      const title = document.createElement('strong');
-      title.textContent = item.title;
-      const weight = document.createElement('small');
-      weight.textContent = item.weight;
-      caption.append(title, weight);
-      card.append(comparison(item), caption);
-      return card;
-    });
-    section.querySelector('.scenes').replaceChildren(...cards);
-    section.querySelector('.page-count').textContent = (start + 1) + (end === start + 1 ? '' : '–' + end) + ' / ' + items.length;
+  function sceneCard(item) {
+    const card = document.createElement('figure');
+    card.className = 'scene';
+    const caption = document.createElement('figcaption');
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const weight = document.createElement('small');
+    weight.textContent = item.weight;
+    caption.append(title, weight);
+    card.append(comparison(item), caption);
+    return card;
   }
+
   for (const section of sections) {
-    for (const [selector, direction] of [['.prev', -1], ['.next', 1]]) {
-      section.querySelector(selector).addEventListener('click', () => {
-        const length = samples[section.id].length;
-        renderRow(section, (starts.get(section.id) + pageSize() * direction + length) % length);
-      });
+    const items = samples[section.id];
+    const pageCount = Math.ceil(items.length / samplesPerPage);
+    const scenes = section.querySelector('.scenes');
+    const counter = section.querySelector('.page-count');
+    let page = 0;
+
+    function showPage(index) {
+      page = (index + pageCount) % pageCount;
+      const start = page * samplesPerPage;
+      scenes.replaceChildren(...items.slice(start, start + samplesPerPage).map(sceneCard));
+      counter.textContent = 'Page ' + (page + 1) + ' of ' + pageCount;
     }
-    renderRow(section, 0);
-  }
-  for (const breakpoint of [phone, tablet]) {
-    breakpoint.addEventListener('change', () => {
-      for (const section of sections) renderRow(section, starts.get(section.id));
-    });
+
+    section.querySelector('.prev').addEventListener('click', () => showPage(page - 1));
+    section.querySelector('.next').addEventListener('click', () => showPage(page + 1));
+    showPage(0);
   }
   const featured = samples.desnow.find(item => item.name === 'L__school_night_01744');
   document.getElementById('feature-view').replaceChildren(comparison(featured, {featured: true}));
