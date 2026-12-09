@@ -1,143 +1,161 @@
 (() => {
   'use strict';
-  const tasks = window.MB_GALLERY;
-  const notes = {
-    dehaze: 'Outdoor haze removal on SOTS-Outdoor using the OTS-B and OTS-L checkpoints.',
-    derain: 'Rain streak removal with DerainV2-L. Samples include 100 Rain100L test images and 100 Train100L training images.',
-    deblur: 'Motion deblurring on 200 GoPro test frames with the gopro-XL checkpoint.',
-    desnow: 'Snow removal with Snow100k-L across the light, medium and heavy Snow100K test splits.'
-  };
-  const byId = id => document.getElementById(id);
-  const buttons = Array.from(document.querySelectorAll('[data-task]'));
-  const comparison = byId('comparison');
-  const wipe = byId('wipe');
-  const select = byId('sample-select');
-  const thumbnails = byId('thumbnails');
-  const positions = new Map();
-  let task = 'dehaze';
-  let index = 0;
-  let thumbnailPage = '';
+  const samples = window.MB_SHOWCASE;
+  const sections = [...document.querySelectorAll('.task-row')];
+  const overlay = document.getElementById('lightbox');
+  const expandedView = document.getElementById('lightbox-view');
+  const closeButton = document.getElementById('close-lightbox');
+  const template = document.getElementById('compare-template');
+  const phone = matchMedia('(max-width: 680px)');
+  const tablet = matchMedia('(max-width: 900px)');
+  const starts = new Map();
+  let openItem;
+  let opener;
 
-  function setReveal(value) {
-    const percent = Math.max(0, Math.min(100, Math.round(value)));
-    wipe.value = String(percent);
-    wipe.setAttribute('aria-valuetext', percent + ' percent input');
-    comparison.style.setProperty('--split', percent + '%');
+  function comparison(item, {expanded = false, featured = false, percent = 50} = {}) {
+    const view = template.content.firstElementChild.cloneNode(true);
+    const before = view.querySelector('.degraded');
+    const after = view.querySelector('.restored');
+    for (const [img, url, label] of [[before, item.before, 'Input'], [after, item.after, 'Restored']]) {
+      img.loading = featured || expanded ? 'eager' : 'lazy';
+      img.src = url;
+      img.alt = label + ' — ' + item.title;
+      img.width = item.width;
+      img.height = item.height;
+    }
+    const wipe = view.querySelector('.wipe');
+    const leftLabel = view.querySelector('.left-label');
+    const rightLabel = view.querySelector('.right-label');
+    wipe.setAttribute('aria-label', 'Compare input and restoration for ' + item.title);
+    function reveal(amount) {
+      const value = Math.round(Math.max(0, Math.min(100, amount)));
+      wipe.value = value;
+      wipe.setAttribute('aria-valuetext', value + '% input visible');
+      view.style.setProperty('--reveal', value + '%');
+      leftLabel.hidden = value < 13;
+      rightLabel.hidden = value > 87;
+    }
+    function drag(event) {
+      const rect = wipe.getBoundingClientRect();
+      reveal((event.clientX - rect.left) * 100 / rect.width);
+    }
+    wipe.addEventListener('input', () => reveal(wipe.valueAsNumber));
+    wipe.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      wipe.focus({preventScroll: true});
+      wipe.setPointerCapture(event.pointerId);
+      drag(event);
+    });
+    wipe.addEventListener('pointermove', event => {
+      if (wipe.hasPointerCapture(event.pointerId)) drag(event);
+    });
+    wipe.addEventListener('pointerup', event => {
+      if (wipe.hasPointerCapture(event.pointerId)) {
+        drag(event);
+        wipe.releasePointerCapture(event.pointerId);
+      }
+    });
+    const expand = view.querySelector('.expand');
+    if (expanded) expand.remove();
+    else {
+      expand.setAttribute('aria-label', 'Enlarge ' + item.title);
+      expand.addEventListener('click', () => openComparison(item, expand, wipe.valueAsNumber));
+    }
+    reveal(percent);
+    return view;
   }
-  wipe.addEventListener('input', () => setReveal(Number(wipe.value)));
-  function pointerReveal(event) {
-    const box = comparison.getBoundingClientRect();
-    setReveal(100 * (event.clientX - box.left) / box.width);
+
+  function fitDialog() {
+    if (!openItem) return;
+    const ratio = openItem.width / openItem.height;
+    expandedView.style.setProperty('--aspect', ratio);
+    expandedView.style.setProperty('--lightbox-width', Math.max(1, Math.min(1100, innerWidth - 36, (innerHeight - 125) * ratio)) + 'px');
   }
-  wipe.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    wipe.focus({preventScroll: true});
-    wipe.setPointerCapture(event.pointerId);
-    pointerReveal(event);
-  });
-  wipe.addEventListener('pointermove', event => {
-    if (wipe.hasPointerCapture(event.pointerId)) pointerReveal(event);
-  });
-  wipe.addEventListener('pointerup', event => {
-    if (wipe.hasPointerCapture(event.pointerId)) {
-      pointerReveal(event);
-      wipe.releasePointerCapture(event.pointerId);
+  function openComparison(item, button, percent) {
+    opener = button;
+    openItem = item;
+    document.getElementById('lightbox-title').textContent = item.title;
+    document.getElementById('lightbox-meta').textContent = item.dataset + ' · ' + item.weight;
+    expandedView.replaceChildren(comparison(item, {expanded: true, percent}));
+    overlay.hidden = false;
+    document.body.classList.add('modal-open');
+    fitDialog();
+    closeButton.focus({preventScroll: true});
+  }
+  function closeComparison() {
+    overlay.hidden = true;
+    document.body.classList.remove('modal-open');
+    expandedView.replaceChildren();
+    openItem = null;
+    if (opener && opener.isConnected) opener.focus({preventScroll: true});
+  }
+  closeButton.addEventListener('click', closeComparison);
+  overlay.addEventListener('click', event => { if (event.target === overlay) closeComparison(); });
+  overlay.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeComparison();
+    if (event.key === 'Tab') {
+      const wipe = expandedView.querySelector('.wipe');
+      if (event.shiftKey && document.activeElement === closeButton) {
+        event.preventDefault(); wipe.focus();
+      } else if (!event.shiftKey && document.activeElement === wipe) {
+        event.preventDefault(); closeButton.focus();
+      }
     }
   });
+  window.addEventListener('resize', fitDialog);
 
-  function renderThumbnails(items) {
-    const start = Math.floor(index / 6) * 6;
-    const key = task + '/' + start;
-    if (key !== thumbnailPage) {
-      thumbnailPage = key;
-      thumbnails.replaceChildren();
-      items.slice(start, start + 6).forEach((item, offset) => {
-        const position = start + offset;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'thumb';
-        button.dataset.position = String(position);
-        button.setAttribute('aria-label', 'Show sample ' + (position + 1) + ', ' + item.name);
-        const image = new Image();
-        image.alt = '';
-        image.src = item.after;
-        const label = document.createElement('span');
-        label.textContent = String(position + 1).padStart(3, '0');
-        button.append(image, label);
-        button.addEventListener('click', () => showSample(position));
-        thumbnails.append(button);
+  function pageSize() { return phone.matches ? 1 : tablet.matches ? 2 : 3; }
+  function renderRow(section, start) {
+    const items = samples[section.id];
+    const size = pageSize();
+    start = Math.floor(start / size) * size;
+    starts.set(section.id, start);
+    const end = Math.min(start + size, items.length);
+    const cards = items.slice(start, end).map(item => {
+      const card = document.createElement('figure');
+      card.className = 'scene';
+      const caption = document.createElement('figcaption');
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+      const weight = document.createElement('small');
+      weight.textContent = item.weight;
+      caption.append(title, weight);
+      card.append(comparison(item), caption);
+      return card;
+    });
+    section.querySelector('.scenes').replaceChildren(...cards);
+    section.querySelector('.page-count').textContent = (start + 1) + (end === start + 1 ? '' : '–' + end) + ' / ' + items.length;
+  }
+  for (const section of sections) {
+    for (const [selector, direction] of [['.prev', -1], ['.next', 1]]) {
+      section.querySelector(selector).addEventListener('click', () => {
+        const length = samples[section.id].length;
+        renderRow(section, (starts.get(section.id) + pageSize() * direction + length) % length);
       });
     }
-    for (const button of thumbnails.children) {
-      button.setAttribute('aria-pressed', String(Number(button.dataset.position) === index));
-    }
+    renderRow(section, 0);
   }
-
-  function showSample(position) {
-    const items = tasks[task];
-    index = (position + items.length) % items.length;
-    positions.set(task, index);
-    const item = items[index];
-    const before = byId('before-image');
-    const after = byId('after-image');
-    before.alt = item.dataset + ' input, ' + item.name;
-    after.alt = item.weight + ' restoration, ' + item.name;
-    before.src = item.before;
-    after.src = item.after;
-    select.value = String(index);
-    byId('sample-count').textContent = (index + 1) + ' / ' + items.length;
-    byId('sample-name').textContent = item.name;
-    byId('sample-dataset').textContent = item.dataset;
-    byId('sample-weight').textContent = item.weight;
-    setReveal(50);
-    renderThumbnails(items);
-  }
-
-  function showTask(next) {
-    task = next;
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.task === next)));
-    const options = document.createDocumentFragment();
-    tasks[task].forEach((item, i) => {
-      const option = new Option('Sample ' + String(i + 1).padStart(3, '0'), String(i));
-      option.title = item.dataset + ' · ' + item.name;
-      options.append(option);
+  for (const breakpoint of [phone, tablet]) {
+    breakpoint.addEventListener('change', () => {
+      for (const section of sections) renderRow(section, starts.get(section.id));
     });
-    select.replaceChildren(options);
-    byId('gallery-note').textContent = notes[task];
-    showSample(positions.get(task) || 0);
   }
-  buttons.forEach(button => button.addEventListener('click', () => showTask(button.dataset.task)));
-  byId('previous').addEventListener('click', () => showSample(index - 1));
-  byId('next').addEventListener('click', () => showSample(index + 1));
-  select.addEventListener('change', () => showSample(Number(select.value)));
-  byId('fit-image').addEventListener('click', event => {
-    const fit = comparison.classList.toggle('fit');
-    event.currentTarget.setAttribute('aria-pressed', String(fit));
-    event.currentTarget.textContent = fit ? 'Fill frame' : 'Fit image';
-  });
-  showTask(task);
+  const featured = samples.desnow.find(item => item.name === 'L__school_night_01744');
+  document.getElementById('feature-view').replaceChildren(comparison(featured, {featured: true}));
 
-  const copyButton = byId('copy-citation');
-  let restoreTimer;
-  copyButton.addEventListener('click', async () => {
-    const citation = byId('bibtex');
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(citation.textContent);
-      copied = true;
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(citation);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      copied = document.execCommand('copy');
-      if (copied) selection.removeAllRanges();
+  const links = [...document.querySelectorAll('nav a')];
+  function updateNavigation() {
+    const selected = sections.filter(section => section.getBoundingClientRect().top <= Math.min(175, innerHeight / 3)).pop();
+    const active = selected ? selected.id : 'top';
+    for (const link of links) {
+      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
-    copyButton.querySelector('span').textContent = copied ? 'Copied' : 'Text selected';
-    byId('copy-status').textContent = copied ? 'Citation copied to clipboard.' : 'Citation selected. Use your copy shortcut.';
-    clearTimeout(restoreTimer);
-    restoreTimer = setTimeout(() => { copyButton.querySelector('span').textContent = 'Copy BibTeX'; }, 2200);
-  });
+  }
+  let nextFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (!nextFrame) nextFrame = requestAnimationFrame(() => { nextFrame = 0; updateNavigation(); });
+  }, {passive: true});
+  updateNavigation();
 })();
