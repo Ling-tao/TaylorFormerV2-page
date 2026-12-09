@@ -31,6 +31,7 @@ nav a[aria-current], .nav-results.within > a { font-weight: 650 }
 button[aria-expanded="true"] .chevron { transform: translateY(2px) rotate(225deg) }
 #result-links a { font-size: .8rem }
 @media (min-width: 761px) and (max-width: 1439px) {
+  .nav-main { gap: clamp(.65rem,1.4vw,1.25rem) }
   #result-links { display: none; position: absolute; z-index: 1; top: 100%; right: -.6rem; background: white; border: 1px solid var(--rule); border-radius: 6px; padding: .4rem; box-shadow: 0 5px 18px #38192214 }
   #result-links a { display: block; padding: .4rem .65rem }
   .has-nav .task-toggle { display: inline-block; min-height: 34px; padding: 0 .5rem }
@@ -179,7 +180,7 @@ body.modal-open { overflow: hidden }
 }
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 2rem) }
-  .brand { font-size: 1.04rem }.masthead .brand img { width: 22px; height: 22px }
+  .brand { font-size: 1.04rem }
   .feature-card { grid-template-columns: 1fr }
   .feature-view .compare { aspect-ratio: 1.5 }
   .feature-story { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(105px,.8fr); align-content: start; column-gap: 1rem }

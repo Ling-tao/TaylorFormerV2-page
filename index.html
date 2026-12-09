@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfaf8">
-  <meta name="description" content="MB-TaylorFormer V2 for the Maple Awards. Explore interactive dehazing, deraining, motion deblurring and desnowing results.">
-  <title>MB-TaylorFormer V2 · Maple Awards</title>
-  <link rel="icon" href="mark.svg?v=maple2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=maple3">
+  <meta name="description" content="Explore MB-TaylorFormer V2 with SYSU-FVL. Compare image restoration examples and benchmark scores for dehazing, deraining, motion deblurring and desnowing.">
+  <title>MB-TaylorFormer V2 · SYSU-FVL</title>
+  <link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="showcase-data.js"></script>
-  <script defer src="gallery.js?v=maple3"></script>
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#results">Skip to task comparisons</a>
@@ -21,7 +21,7 @@
     <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <header class="masthead"><div class="wrap mast-inner">
-    <a class="brand" href="#top"><img src="mark.svg?v=maple2" width="29" height="29" alt="">Maple Awards</a>
+    <a class="brand" href="#top">SYSU-FVL</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="section-nav">Sections <span class="chevron" aria-hidden="true"></span></button>
     <nav id="section-nav" aria-label="Sections">
       <ul class="nav-main">
@@ -30,7 +30,7 @@
         <li><a href="#abstract">Abstract</a></li>
         <li><a href="#method">Method</a></li>
         <li class="nav-results">
-          <a href="#results">Results</a><button type="button" class="task-toggle" aria-label="Result tasks" aria-expanded="false" aria-controls="result-links"><span class="chevron" aria-hidden="true"></span></button>
+          <a href="#results">Qualitative Results</a><button type="button" class="task-toggle" aria-label="Qualitative results by task" aria-expanded="false" aria-controls="result-links"><span class="chevron" aria-hidden="true"></span></button>
           <ul id="result-links">
             <li><a href="#dehaze">Dehazing</a></li>
             <li><a href="#derain">Deraining</a></li>
@@ -38,7 +38,7 @@
             <li><a href="#desnow">Desnowing</a></li>
           </ul>
         </li>
-        <li><a href="#table">Table</a></li>
+        <li><a href="#table">Quantitative Results</a></li>
       </ul>
     </nav>
   </div></header>
@@ -91,7 +91,7 @@
       </div>
     </section>
     <section id="results" class="results-area" aria-labelledby="results-title"><div class="wrap">
-      <div class="results-heading"><h2 id="results-title">Results</h2><p>Drag to compare. Expand a scene for a closer look.</p></div>
+      <div class="results-heading"><h2 id="results-title">Qualitative Results</h2><p>Drag to compare. Expand a scene for a closer look.</p></div>
       <section id="dehaze" class="task-row" aria-labelledby="dehaze-title">
         <div class="task-head"><div class="task-title"><h3 id="dehaze-title">Dehazing</h3><span class="dataset">SOTS-Outdoor</span></div>
           <div class="pager" role="group" aria-label="Dehazing samples"><span class="page-count" aria-live="polite"></span>
@@ -123,7 +123,7 @@
       <noscript>Enable JavaScript to drag the comparison sliders and browse the selected images.</noscript>
     </div></section>
     <section id="table" class="paper-section wrap" aria-labelledby="table-title">
-      <h2 id="table-title">Table</h2>
+      <h2 id="table-title">Quantitative Results</h2>
       <p>Benchmark scores from the paper. Higher PSNR and SSIM indicate closer agreement with the reference images.</p>
       <div class="table-tabs" role="tablist" aria-label="Benchmark tasks" hidden>
         <button type="button" role="tab" id="tab-dehaze" aria-controls="benchmark-dehaze">Dehazing</button>
@@ -224,7 +224,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap foot-inner"><a class="brand" href="#top"><img src="mark.svg?v=maple2" width="23" height="23" alt="">Maple Awards</a><span>MB-TaylorFormer V2</span><a href="#top">Back to top</a></div></footer>
+  <footer><div class="wrap foot-inner"><a class="brand" href="#top">SYSU-FVL</a><span>MB-TaylorFormer V2</span><a href="#top">Back to top</a></div></footer>
   <div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-inner"><div class="lightbox-titlebar"><div><h2 id="lightbox-title"></h2><p id="lightbox-meta"></p></div><button type="button" class="icon-button" id="close-lightbox" aria-label="Close enlarged view"><svg class="icon"><use href="#close-icon"/></svg></button></div>
       <div id="lightbox-view"></div>
