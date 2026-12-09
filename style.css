@@ -90,7 +90,9 @@ h1, h2, .task-row h3 { font-family: var(--serif) }
 .benchmark-table thead tr:nth-child(2) th { font-weight: 500; color: var(--muted) }
 .benchmark-table th[scope="row"], .benchmark-table th[rowspan] { text-align: left }
 .benchmark-table tbody th { font-weight: 500 }
-.benchmark-table .proposed { background: #faf1f1; color: var(--deep-wine) }
+.benchmark-table .proposed { background: #faf1f1 }
+.score-best { color: #b4232c; font-weight: 700 }
+.score-second { color: #1756a5; text-decoration: underline; text-underline-offset: .14em }
 .benchmark-table .proposed th { font-weight: 650 }
 .paper-section .table-source { margin-top: .6rem }
 .results-area { background: var(--surface); border-block: 1px solid var(--rule); padding: clamp(1.8rem,3.2vw,3rem) 0 1rem }

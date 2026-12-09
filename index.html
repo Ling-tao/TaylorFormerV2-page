@@ -7,7 +7,7 @@
   <meta name="description" content="Explore MB-TaylorFormer V2 with SYSU-FVL. Compare image restoration examples and benchmark scores for dehazing, deraining, motion deblurring and desnowing.">
   <title>MB-TaylorFormer V2 · SYSU-FVL</title>
   <link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="showcase-data.js"></script>
   <script defer src="gallery.js?v=5"></script>
 </head>
@@ -132,7 +132,7 @@
     </div></section>
     <section id="table" class="paper-section wrap" aria-labelledby="table-title">
       <h2 id="table-title">Quantitative Results</h2>
-      <p>Benchmark scores for selected methods, as reported in the paper. Higher PSNR and SSIM indicate closer agreement with the reference images.</p>
+      <p>Benchmark scores for selected methods, as reported in the paper. Higher PSNR and SSIM indicate closer agreement with the reference images. Each column marks the <span class="score-best">best</span> and <span class="score-second">second-best</span> scores, including ties.</p>
       <section id="benchmark-dehaze" class="task-row" aria-labelledby="benchmark-dehaze-title">
         <h3 id="benchmark-dehaze-title">Dehazing</h3>
         <div class="table-scroll" role="region" aria-label="Dehazing benchmarks" tabindex="0">
@@ -144,10 +144,10 @@
             </thead>
             <tbody>
               <tr><th scope="row">FFA-Net</th><td>33.57</td><td>0.984</td><td>36.39</td><td>0.989</td></tr>
-              <tr><th scope="row">ConvIR-B</th><td>39.42</td><td>0.992</td><td>42.72</td><td>0.995</td></tr>
-              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.09</td><td>0.991</td><td>42.64</td><td>0.994</td></tr>
-              <tr class="proposed"><th scope="row">MB-TaylorFormer-B V2</th><td>37.81</td><td>0.991</td><td>41.00</td><td>0.993</td></tr>
-              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>39.25</td><td>0.992</td><td>42.84</td><td>0.995</td></tr>
+              <tr><th scope="row">ConvIR-B</th><td class="score-best" title="Best in this column">39.42</td><td class="score-best" title="Best in this column">0.992</td><td class="score-second" title="Second-best in this column">42.72</td><td class="score-best" title="Best in this column">0.995</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.09</td><td class="score-second" title="Second-best in this column">0.991</td><td>42.64</td><td class="score-second" title="Second-best in this column">0.994</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-B V2</th><td>37.81</td><td class="score-second" title="Second-best in this column">0.991</td><td>41.00</td><td>0.993</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td class="score-second" title="Second-best in this column">39.25</td><td class="score-best" title="Best in this column">0.992</td><td class="score-best" title="Best in this column">42.84</td><td class="score-best" title="Best in this column">0.995</td></tr>
             </tbody>
           </table>
         </div>
@@ -165,9 +165,9 @@
             <tbody>
               <tr><th scope="row">MPRNet</th><td>36.40</td><td>0.965</td><td>30.41</td><td>0.890</td></tr>
               <tr><th scope="row">SPAIR</th><td>36.93</td><td>0.969</td><td>30.95</td><td>0.892</td></tr>
-              <tr><th scope="row">Restormer</th><td>38.99</td><td>0.978</td><td>31.46</td><td>0.904</td></tr>
-              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.60</td><td>0.980</td><td>31.28</td><td>0.903</td></tr>
-              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>39.03</td><td>0.980</td><td>31.57</td><td>0.909</td></tr>
+              <tr><th scope="row">Restormer</th><td class="score-second" title="Second-best in this column">38.99</td><td class="score-second" title="Second-best in this column">0.978</td><td class="score-second" title="Second-best in this column">31.46</td><td class="score-second" title="Second-best in this column">0.904</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>38.60</td><td class="score-best" title="Best in this column">0.980</td><td>31.28</td><td>0.903</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td class="score-best" title="Best in this column">39.03</td><td class="score-best" title="Best in this column">0.980</td><td class="score-best" title="Best in this column">31.57</td><td class="score-best" title="Best in this column">0.909</td></tr>
             </tbody>
           </table>
         </div>
@@ -193,12 +193,12 @@
             </thead>
             <tbody>
               <tr><th scope="row">MPRNet</th><td>32.66</td><td>0.959</td><td>30.96</td><td>0.939</td></tr>
-              <tr><th scope="row">Restormer</th><td>32.92</td><td>0.961</td><td>31.22</td><td>0.942</td></tr>
-              <tr><th scope="row">NAFNet</th><td>33.03</td><td>0.961</td><td>31.32</td><td>0.941</td></tr>
-              <tr><th scope="row">DiffIR</th><td>33.20</td><td>0.963</td><td>31.55</td><td>0.947</td></tr>
-              <tr><th scope="row">ConIR-L</th><td>33.28</td><td>0.963</td><td>30.92</td><td>0.937</td></tr>
+              <tr><th scope="row">Restormer</th><td>32.92</td><td class="score-second" title="Second-best in this column">0.961</td><td>31.22</td><td>0.942</td></tr>
+              <tr><th scope="row">NAFNet</th><td>33.03</td><td class="score-second" title="Second-best in this column">0.961</td><td>31.32</td><td>0.941</td></tr>
+              <tr><th scope="row">DiffIR</th><td>33.20</td><td class="score-best" title="Best in this column">0.963</td><td class="score-second" title="Second-best in this column">31.55</td><td class="score-best" title="Best in this column">0.947</td></tr>
+              <tr><th scope="row">ConIR-L</th><td class="score-best" title="Best in this column">33.28</td><td class="score-best" title="Best in this column">0.963</td><td>30.92</td><td>0.937</td></tr>
               <tr><th scope="row">MB-TaylorFormer-XL V1</th><td>32.95</td><td>0.960</td><td>31.33</td><td>0.942</td></tr>
-              <tr class="proposed"><th scope="row">MB-TaylorFormer-XL V2</th><td>33.24</td><td>0.963</td><td>31.66</td><td>0.946</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-XL V2</th><td class="score-second" title="Second-best in this column">33.24</td><td class="score-best" title="Best in this column">0.963</td><td class="score-best" title="Best in this column">31.66</td><td class="score-second" title="Second-best in this column">0.946</td></tr>
             </tbody>
           </table>
         </div>
@@ -214,11 +214,11 @@
               <tr><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th><th scope="col">PSNR (dB)</th><th scope="col">SSIM</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">MSP-Former</th><td>33.43</td><td>0.96</td><td>30.76</td><td>0.95</td></tr>
-              <tr><th scope="row">IRNeXt</th><td>33.61</td><td>0.95</td><td>31.91</td><td>0.98</td></tr>
-              <tr><th scope="row">ConvIR-B</th><td>33.92</td><td>0.96</td><td>32.39</td><td>0.98</td></tr>
-              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>33.79</td><td>0.95</td><td>32.26</td><td>0.98</td></tr>
-              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td>34.01</td><td>0.96</td><td>32.55</td><td>0.98</td></tr>
+              <tr><th scope="row">MSP-Former</th><td>33.43</td><td class="score-best" title="Best in this column">0.96</td><td>30.76</td><td class="score-second" title="Second-best in this column">0.95</td></tr>
+              <tr><th scope="row">IRNeXt</th><td>33.61</td><td class="score-second" title="Second-best in this column">0.95</td><td>31.91</td><td class="score-best" title="Best in this column">0.98</td></tr>
+              <tr><th scope="row">ConvIR-B</th><td class="score-second" title="Second-best in this column">33.92</td><td class="score-best" title="Best in this column">0.96</td><td class="score-second" title="Second-best in this column">32.39</td><td class="score-best" title="Best in this column">0.98</td></tr>
+              <tr><th scope="row">MB-TaylorFormer-L V1</th><td>33.79</td><td class="score-second" title="Second-best in this column">0.95</td><td>32.26</td><td class="score-best" title="Best in this column">0.98</td></tr>
+              <tr class="proposed"><th scope="row">MB-TaylorFormer-L V2</th><td class="score-best" title="Best in this column">34.01</td><td class="score-best" title="Best in this column">0.96</td><td class="score-best" title="Best in this column">32.55</td><td class="score-best" title="Best in this column">0.98</td></tr>
             </tbody>
           </table>
         </div>
