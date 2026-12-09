@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f7">
+  <meta name="description" content="Explore MB-TaylorFormer V2, a multi-branch linear transformer for image restoration, with 800 interactive image comparisons across four tasks.">
+  <title>MB-TaylorFormer V2 · Image Restoration</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gallery-data.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H4v6h5c0 3-1 4-3 5m14-11h-5v6h5c0 3-1 4-3 5"/></symbol>
+    <symbol id="i-haze" viewBox="0 0 24 24"><path d="M4 16h16M7 20h10M3 12h18M8 9a4 4 0 0 1 8 0M12 2v2m-8 1 2 2m14-2-2 2"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 13a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7H6zm2 3-2 4m7-4-2 4m7-4-2 4"/></symbol>
+    <symbol id="i-blur" viewBox="0 0 24 24"><path d="M2 6h8M1 11h7M4 16h5M12 6a7 7 0 1 1 0 12m-1-8a3 3 0 1 1 0 4"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10m-17 0 17-10M9 4l3 2 3-2m-6 16 3-2 3 2M4 10l3-1v-3m13 8-3 1v3M4 14l3 1v3m13-8-3-1V6"/></symbol>
+    <symbol id="i-slider" viewBox="0 0 24 24"><path d="M12 3v18m-5-5-4-4 4-4m10 0 4 4-4 4"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></symbol>
+  </svg>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="masthead"><div class="wrap nav-row">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="30" height="30"> MB-TaylorFormer <i>V2</i></a>
+    <nav aria-label="Project navigation"><a href="#results">Results</a><a href="#method">Method</a><a href="#citation">Citation</a></nav>
+  </div></header>
+  <main>
+    <section class="hero wrap" aria-labelledby="project-title">
+      <div class="venue"><span></span> IEEE TPAMI <b>·</b> 2025 <span></span></div>
+      <h1 id="project-title">MB-TaylorFormer <em>V2</em></h1>
+      <p class="paper-title">Improved Multi-branch Linear Transformer Expanded by Taylor Formula for Image Restoration</p>
+      <p class="authors">Zhi Jin <b>·</b> Yuwei Qiu <b>·</b> Kaihao Zhang <b>·</b> Hongdong Li <b>·</b> Wenhan Luo</p>
+      <div class="hero-links"><a class="button primary" href="https://arxiv.org/abs/2501.04486"><svg class="icon"><use href="#i-paper"/></svg>Paper</a><a class="button" href="https://github.com/FVL2020/MB-TaylorFormerV2"><svg class="icon"><use href="#i-code"/></svg>Code</a><a class="button" href="#citation"><svg class="icon"><use href="#i-quote"/></svg>BibTeX</a></div>
+    </section>
+    <section id="results" class="gallery-section" aria-labelledby="gallery-title"><div class="wrap">
+      <div class="section-head"><h2 id="gallery-title">Restoration results</h2><span class="count-total">800 image pairs</span></div>
+      <div class="gallery-tools"><div class="tasks" role="group" aria-label="Restoration task">
+        <button type="button" data-task="dehaze" aria-pressed="true"><svg class="icon"><use href="#i-haze"/></svg>Dehazing</button>
+        <button type="button" data-task="derain" aria-pressed="false"><svg class="icon"><use href="#i-rain"/></svg>Deraining</button>
+        <button type="button" data-task="deblur" aria-pressed="false"><svg class="icon"><use href="#i-blur"/></svg>Deblurring</button>
+        <button type="button" data-task="desnow" aria-pressed="false"><svg class="icon"><use href="#i-snow"/></svg>Desnowing</button>
+      </div><span class="drag-hint"><svg class="icon"><use href="#i-slider"/></svg>Drag to compare</span></div>
+      <noscript>Enable JavaScript to browse the image pairs and move the comparison slider.</noscript>
+      <div class="gallery-grid">
+        <figure class="viewer">
+          <div class="comparison" id="comparison" style="--split:50%">
+            <img id="after-image" src="media/dehaze/149-after.webp" alt="Restored street scene" fetchpriority="high">
+            <img id="before-image" src="media/dehaze/149-before.webp" alt="Hazy input street scene" fetchpriority="high">
+            <span class="image-label before-label">Input</span><span class="image-label after-label">Restored</span>
+            <div class="divider" aria-hidden="true"><span><svg class="icon"><use href="#i-slider"/></svg></span></div>
+            <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Input image reveal percentage" aria-valuetext="50 percent input">
+          </div>
+          <figcaption><span class="sample-context"><strong id="sample-dataset">SOTS-Outdoor</strong><span class="metadata-dot">/</span><span id="sample-weight">OTS-L</span></span><span id="sample-name">0297_0.95_0.08</span><button type="button" class="fit-toggle" id="fit-image" aria-pressed="false">Fit image</button></figcaption>
+        </figure>
+        <aside class="sample-panel" aria-label="Choose an image pair">
+          <div class="sample-head"><h3>Samples</h3><span id="sample-count">1 / 200</span></div>
+          <div class="thumb-grid" id="thumbnails"></div>
+          <div class="sample-controls"><button id="previous" class="step" aria-label="Previous sample"><svg class="icon"><use href="#i-prev"/></svg></button><div class="select-wrap"><select id="sample-select" aria-label="Choose sample"></select></div><button id="next" class="step" aria-label="Next sample"><svg class="icon"><use href="#i-next"/></svg></button></div>
+        </aside>
+      </div>
+      <p class="gallery-note" id="gallery-note">Outdoor haze removal on SOTS-Outdoor using the OTS-B and OTS-L checkpoints.</p>
+    </div></section>
+    <section id="method" class="wrap method" aria-labelledby="method-title">
+      <div class="method-intro"><div><div class="kicker">Architecture</div><h2 id="method-title">The method</h2></div><p>Parallel branches extract features at multiple scales. The T-MSA++ attention module uses a Taylor expansion and a norm-preserving feature map to capture long-range pixel relationships with complexity linear in the number of pixels.</p></div>
+      <figure class="architecture"><a href="figures/architecture.png" aria-label="Open the full-resolution architecture figure"><img src="figures/architecture.png" alt="MB-TaylorFormer V2 encoder–decoder network, multi-scale patch embedding and Taylor-expanded attention module" width="1900" height="1149" loading="lazy"></a><figcaption>MB-TaylorFormer V2 network architecture <a href="figures/architecture.png">View full figure</a></figcaption></figure>
+      <div class="benchmarks"><div class="benchmark-intro"><h3>Reported benchmarks</h3><p>Full test-set results from the paper. PSNR is measured in decibels.</p><a href="https://arxiv.org/abs/2501.04486">Read the paper</a></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Model</th><th scope="col">PSNR</th><th scope="col">SSIM</th></tr></thead><tbody>
+          <tr><th scope="row">SOTS-Outdoor</th><td>L</td><td>39.25</td><td>0.992</td></tr>
+          <tr><th scope="row">Rain100L</th><td>L</td><td>39.03</td><td>0.980</td></tr>
+          <tr><th scope="row">GoPro</th><td>XL</td><td>33.24</td><td>0.963</td></tr>
+          <tr><th scope="row">Snow100K</th><td>L</td><td>34.01</td><td>0.96</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+    <section class="citation-section" id="citation"><div class="wrap"><div class="section-head"><h2>Citation</h2><button id="copy-citation" class="button"><svg class="icon"><use href="#i-copy"/></svg><span>Copy BibTeX</span></button></div>
+      <pre><code id="bibtex">@article{jin2025mb,
+  title   = {MB-TaylorFormer V2: Improved Multi-Branch Linear Transformer
+             Expanded by Taylor Formula for Image Restoration},
+  author  = {Jin, Zhi and Qiu, Yuwei and Zhang, Kaihao and Li, Hongdong and Luo, Wenhan},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2025},
+  volume  = {47},
+  number  = {7},
+  pages   = {5990--6005},
+  doi     = {10.1109/TPAMI.2025.3559891}
+}</code></pre><span id="copy-status" class="sr-only" role="status"></span></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="24" height="24">MB-TaylorFormer <i>V2</i></a><a href="https://doi.org/10.1109/TPAMI.2025.3559891">IEEE TPAMI · 2025</a></div></footer>
+</body>
+</html>
