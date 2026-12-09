@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const samples = window.MB_SHOWCASE;
-  const sections = [...document.querySelectorAll('.task-row')];
+  const sections = [...document.querySelectorAll('#results .task-row')];
   const overlay = document.getElementById('lightbox');
   const expandedView = document.getElementById('lightbox-view');
   const closeButton = document.getElementById('close-lightbox');
@@ -144,51 +144,21 @@
   const featured = samples.desnow.find(item => item.name === 'L__school_night_01744');
   document.getElementById('feature-view').replaceChildren(comparison(featured, {featured: true}));
 
-  const tabBar = document.querySelector('.table-tabs');
-  const tabs = [...tabBar.querySelectorAll('button')];
-  function selectBenchmark(selected) {
-    for (const tab of tabs) {
-      const active = tab === selected;
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      panel.hidden = !active;
-    }
-  }
-  for (const [index, tab] of tabs.entries()) {
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    tab.addEventListener('click', () => selectBenchmark(tab));
-    tab.addEventListener('keydown', event => {
-      const destination = {
-        ArrowRight: (index + 1) % tabs.length,
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      }[event.key];
-      if (destination === undefined) return;
-      event.preventDefault();
-      selectBenchmark(tabs[destination]);
-      tabs[destination].focus();
-    });
-  }
-  selectBenchmark(tabs[0]);
-  tabBar.hidden = false;
-
   const nav = document.getElementById('section-nav');
   const navToggle = document.querySelector('.nav-toggle');
-  const taskToggle = nav.querySelector('.task-toggle');
-  const resultsGroup = nav.querySelector('.nav-results');
+  const taskToggles = [...nav.querySelectorAll('.task-toggle')];
+  const menuToggles = [navToggle, ...taskToggles];
+  const resultGroups = [...nav.querySelectorAll('.nav-results')];
   const links = [...nav.querySelectorAll('a')];
   const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  let requestedSection = document.getElementById(location.hash.slice(1));
+  let wasAtBottom = false;
   document.documentElement.classList.add('has-nav');
 
   function closeMenus() {
-    navToggle.setAttribute('aria-expanded', 'false');
-    taskToggle.setAttribute('aria-expanded', 'false');
+    for (const toggle of menuToggles) toggle.setAttribute('aria-expanded', 'false');
   }
-  for (const toggle of [navToggle, taskToggle]) {
+  for (const toggle of menuToggles) {
     toggle.addEventListener('click', () => {
       const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
       closeMenus();
@@ -196,15 +166,22 @@
     });
   }
   document.addEventListener('click', event => {
+    const link = event.target.closest('#section-nav a');
+    if (link) {
+      requestedSection = document.getElementById(link.hash.slice(1));
+      scheduleNavigationUpdate();
+    }
     if (!event.target.closest('.mast-inner') || event.target.closest('.mast-inner a')) closeMenus();
   });
   document.addEventListener('focusin', event => {
     if (!event.target.closest('.mast-inner')) closeMenus();
-    else if (!resultsGroup.contains(event.target)) taskToggle.setAttribute('aria-expanded', 'false');
+    for (const toggle of taskToggles) {
+      if (!toggle.parentElement.contains(event.target)) toggle.setAttribute('aria-expanded', 'false');
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    const openToggle = [taskToggle, navToggle].find(toggle => toggle.getAttribute('aria-expanded') === 'true');
+    const openToggle = menuToggles.find(toggle => toggle.getAttribute('aria-expanded') === 'true');
     if (openToggle) {
       closeMenus();
       openToggle.focus();
@@ -216,12 +193,22 @@
     for (const target of targets) {
       if (target.getBoundingClientRect().top <= marker) active = target;
     }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = targets[targets.length - 1];
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+      // On tall screens several final anchors can share the same scroll position.
+      const top = targets.includes(requestedSection) ? requestedSection.getBoundingClientRect().top : -1;
+      active = top >= marker - 2 && top < innerHeight ? requestedSection : targets[targets.length - 1];
+    } else if (wasAtBottom) {
+      requestedSection = null;
+    }
+    wasAtBottom = atBottom;
     for (const link of links) {
       if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    resultsGroup.classList.toggle('within', active.classList.contains('task-row'));
+    for (const group of resultGroups) {
+      group.classList.toggle('within', Boolean(group.querySelector('.task-links [aria-current]')));
+    }
   }
   let nextFrame = 0;
   function scheduleNavigationUpdate() {
@@ -231,6 +218,10 @@
       updateNavigation();
     });
   }
+  window.addEventListener('hashchange', () => {
+    requestedSection = document.getElementById(location.hash.slice(1));
+    scheduleNavigationUpdate();
+  });
   window.addEventListener('scroll', scheduleNavigationUpdate, {passive: true});
   window.addEventListener('resize', scheduleNavigationUpdate);
   window.addEventListener('load', scheduleNavigationUpdate);

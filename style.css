@@ -29,13 +29,13 @@ nav a[aria-current], .nav-results.within > a { font-weight: 650 }
 .nav-toggle, .task-toggle { display: none; border: 0; background: transparent; color: var(--muted) }
 .chevron { display: inline-block; width: 7px; height: 7px; transform: translateY(-2px) rotate(45deg); border: solid currentColor; border-width: 0 1.5px 1.5px 0 }
 button[aria-expanded="true"] .chevron { transform: translateY(2px) rotate(225deg) }
-#result-links a { font-size: .8rem }
+.task-links a { font-size: .8rem }
 @media (min-width: 761px) and (max-width: 1439px) {
   .nav-main { gap: clamp(.65rem,1.4vw,1.25rem) }
-  #result-links { display: none; position: absolute; z-index: 1; top: 100%; right: -.6rem; background: white; border: 1px solid var(--rule); border-radius: 6px; padding: .4rem; box-shadow: 0 5px 18px #38192214 }
-  #result-links a { display: block; padding: .4rem .65rem }
+  .task-links { display: none; position: absolute; z-index: 1; top: 100%; right: -.6rem; background: white; border: 1px solid var(--rule); border-radius: 6px; padding: .4rem; box-shadow: 0 5px 18px #38192214 }
+  .task-links a { display: block; padding: .4rem .65rem }
   .has-nav .task-toggle { display: inline-block; min-height: 34px; padding: 0 .5rem }
-  .task-toggle[aria-expanded="true"] + #result-links, html:not(.has-nav) .nav-results:focus-within #result-links, html:not(.has-nav) .nav-results:hover #result-links { display: block }
+  .task-toggle[aria-expanded="true"] + .task-links, html:not(.has-nav) .nav-results:focus-within .task-links, html:not(.has-nav) .nav-results:hover .task-links { display: block }
 }
 .intro { text-align: center; padding-block: clamp(1.7rem,3vw,2.75rem) clamp(1.4rem,2.5vw,2.1rem) }
 h1, h2, .task-row h3 { font-family: var(--serif) }
@@ -67,7 +67,6 @@ h1, h2, .task-row h3 { font-family: var(--serif) }
 .highlight-grid article { padding: 1.15rem 1.25rem; border: 1px solid var(--rule); background: var(--surface); border-radius: 7px }
 .highlight-grid h3 { font: 600 1.16rem/1.3 var(--serif); letter-spacing: -.025em; color: var(--deep-wine); margin-bottom: .45rem }
 .highlight-grid p { font-size: .94rem }
-.abstract-copy { border-left: 3px solid var(--wine); padding: .1rem 0 .1rem clamp(1rem,2vw,1.6rem); max-width: 88ch }
 .abstract-copy p { font: 1.1rem/1.65 var(--serif); color: #403b40 }
 .abstract-copy p + p { margin-top: .55rem }
 #method { padding-top: 0 }
@@ -79,14 +78,12 @@ h1, h2, .task-row h3 { font-family: var(--serif) }
 .method-figure figcaption, .paper-section .table-source { font-size: .84rem; line-height: 1.55; color: var(--muted) }
 .method-figure figcaption { margin-top: .5rem }
 .method-figure figcaption a, .table-source a { color: var(--deep-wine); text-decoration: underline; text-underline-offset: .18em }
-.table-tabs { display: flex; flex-wrap: wrap; gap: .35rem; padding-block: 1rem .85rem }
-.table-tabs[hidden], .benchmark-panel[hidden] { display: none }
-.table-tabs button { border: 1px solid var(--rule); border-radius: 2rem; background: white; color: var(--muted); padding: .38rem .92rem; font-size: .88rem; font-weight: 600 }
-.table-tabs button:hover, .table-tabs button[aria-selected="true"] { color: var(--deep-wine); border-color: #cba4a7; background: #f8eded }
+#table > p { margin-bottom: 1.5rem }
+#table .task-row h3 { margin-bottom: .9rem }
+#table .task-row:last-child { padding-bottom: 0 }
 .table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 7px }
 .table-scroll:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px }
 .benchmark-table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-numeric: tabular-nums }
-.benchmark-table caption { text-align: left; font: 600 1.18rem/1.3 var(--serif); padding: .85rem 1rem; color: var(--ink) }
 .benchmark-table th, .benchmark-table td { padding: .5rem .85rem; border-top: 1px solid var(--rule); text-align: center; white-space: nowrap }
 .benchmark-table thead { background: var(--surface) }
 .benchmark-table thead th { font-size: .85rem }
@@ -96,7 +93,6 @@ h1, h2, .task-row h3 { font-family: var(--serif) }
 .benchmark-table .proposed { background: #faf1f1; color: var(--deep-wine) }
 .benchmark-table .proposed th { font-weight: 650 }
 .paper-section .table-source { margin-top: .6rem }
-.benchmark-panel + .benchmark-panel:not([role]) { margin-top: 1.5rem }
 .results-area { background: var(--surface); border-block: 1px solid var(--rule); padding: clamp(1.8rem,3.2vw,3rem) 0 1rem }
 .results-heading, .task-head, .task-title, .pager, .lightbox-titlebar { display: flex; align-items: center; gap: .7rem }
 .results-heading,.task-head,.lightbox-titlebar { justify-content: space-between }
@@ -153,8 +149,8 @@ body.modal-open { overflow: hidden }
   .nav-main { display: block }
   nav a { display: block; padding: .36rem .75rem; border-left: 2px solid transparent; font-size: .82rem }
   nav a[aria-current] { background: #f9f0f1; border-left-color: var(--wine) }
-  #result-links { margin: 0 0 .25rem .8rem; border-left: 1px solid var(--rule) }
-  #result-links a { font-size: .76rem; padding: .24rem .45rem }
+  .task-links { margin: 0 0 .25rem .8rem; border-left: 1px solid var(--rule) }
+  .task-links a { font-size: .76rem; padding: .24rem .45rem }
 }
 @media (max-width: 900px) {
   .feature-card { grid-template-columns: minmax(0,1.7fr) minmax(220px,1fr) }
@@ -168,14 +164,12 @@ body.modal-open { overflow: hidden }
   .has-nav .nav-toggle[aria-expanded="true"] + #section-nav { display: block }
   .nav-main { display: block }
   nav a { display: block; padding: .35rem .65rem }
-  #result-links { margin-left: .9rem; border-left: 1px solid var(--rule) }
-  #result-links a { padding: .32rem .65rem }
+  .task-links { margin-left: .9rem; border-left: 1px solid var(--rule) }
+  .task-links a { padding: .32rem .65rem }
   nav a[aria-current] { background: #f9f0f1 }
   html { scroll-padding-top: 64px }
   .highlight-grid { grid-template-columns: 1fr; gap: .6rem }
   .highlight-grid article { padding: .8rem 1rem }
-  .table-tabs { gap: .35rem }
-  .table-tabs button { font-size: .8rem; padding: .32rem .55rem }
   .benchmark-table th, .benchmark-table td { padding: .45rem .55rem; font-size: .81rem }
 }
 @media (max-width: 680px) {

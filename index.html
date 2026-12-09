@@ -7,9 +7,9 @@
   <meta name="description" content="Explore MB-TaylorFormer V2 with SYSU-FVL. Compare image restoration examples and benchmark scores for dehazing, deraining, motion deblurring and desnowing.">
   <title>MB-TaylorFormer V2 · SYSU-FVL</title>
   <link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="showcase-data.js"></script>
-  <script defer src="gallery.js?v=4"></script>
+  <script defer src="gallery.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#results">Skip to task comparisons</a>
@@ -31,14 +31,22 @@
         <li><a href="#method">Method</a></li>
         <li class="nav-results">
           <a href="#results">Qualitative Results</a><button type="button" class="task-toggle" aria-label="Qualitative results by task" aria-expanded="false" aria-controls="result-links"><span class="chevron" aria-hidden="true"></span></button>
-          <ul id="result-links">
+          <ul id="result-links" class="task-links">
             <li><a href="#dehaze">Dehazing</a></li>
             <li><a href="#derain">Deraining</a></li>
             <li><a href="#deblur">Motion deblurring</a></li>
             <li><a href="#desnow">Desnowing</a></li>
           </ul>
         </li>
-        <li><a href="#table">Quantitative Results</a></li>
+        <li class="nav-results">
+          <a href="#table">Quantitative Results</a><button type="button" class="task-toggle" aria-label="Quantitative results by task" aria-expanded="false" aria-controls="benchmark-links"><span class="chevron" aria-hidden="true"></span></button>
+          <ul id="benchmark-links" class="task-links">
+            <li><a href="#benchmark-dehaze">Dehazing</a></li>
+            <li><a href="#benchmark-derain">Deraining</a></li>
+            <li><a href="#benchmark-deblur">Motion deblurring</a></li>
+            <li><a href="#benchmark-desnow">Desnowing</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div></header>
@@ -124,17 +132,11 @@
     </div></section>
     <section id="table" class="paper-section wrap" aria-labelledby="table-title">
       <h2 id="table-title">Quantitative Results</h2>
-      <p>Benchmark scores from the paper. Higher PSNR and SSIM indicate closer agreement with the reference images.</p>
-      <div class="table-tabs" role="tablist" aria-label="Benchmark tasks" hidden>
-        <button type="button" role="tab" id="tab-dehaze" aria-controls="benchmark-dehaze">Dehazing</button>
-        <button type="button" role="tab" id="tab-derain" aria-controls="benchmark-derain">Deraining</button>
-        <button type="button" role="tab" id="tab-deblur" aria-controls="benchmark-deblur">Motion deblurring</button>
-        <button type="button" role="tab" id="tab-desnow" aria-controls="benchmark-desnow">Desnowing</button>
-      </div>
-      <div class="benchmark-panel" id="benchmark-dehaze">
+      <p>Benchmark scores for selected methods, as reported in the paper. Higher PSNR and SSIM indicate closer agreement with the reference images.</p>
+      <section id="benchmark-dehaze" class="task-row" aria-labelledby="benchmark-dehaze-title">
+        <h3 id="benchmark-dehaze-title">Dehazing</h3>
         <div class="table-scroll" role="region" aria-label="Dehazing benchmarks" tabindex="0">
-          <table class="benchmark-table">
-            <caption>Dehazing results for selected methods</caption>
+          <table class="benchmark-table" aria-labelledby="benchmark-dehaze-title">
             <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
             <thead>
               <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">SOTS-Outdoor</th><th scope="colgroup" colspan="2">SOTS-Indoor</th></tr>
@@ -150,11 +152,11 @@
           </table>
         </div>
         <p class="table-source">The paper reports separate results for the outdoor and indoor synthetic test sets. <a href="https://arxiv.org/pdf/2501.04486v2#page=8">Table 2 in the paper (p. 8)</a></p>
-      </div>
-      <div class="benchmark-panel" id="benchmark-derain">
+      </section>
+      <section id="benchmark-derain" class="task-row" aria-labelledby="benchmark-derain-title">
+        <h3 id="benchmark-derain-title">Deraining</h3>
         <div class="table-scroll" role="region" aria-label="Deraining benchmarks" tabindex="0">
-          <table class="benchmark-table">
-            <caption>Deraining results for selected methods</caption>
+          <table class="benchmark-table" aria-labelledby="benchmark-derain-title">
             <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
             <thead>
               <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Rain100L</th><th scope="colgroup" colspan="2">Rain100H</th></tr>
@@ -170,11 +172,11 @@
           </table>
         </div>
         <p class="table-source">The paper evaluates one model trained on 13,712 image pairs. PSNR and SSIM are computed on the Y channel. <a href="https://arxiv.org/pdf/2501.04486v2#page=10">Table 4 in the paper (p. 10)</a></p>
-      </div>
-      <div class="benchmark-panel" id="benchmark-deblur">
+      </section>
+      <section id="benchmark-deblur" class="task-row" aria-labelledby="benchmark-deblur-title">
+        <h3 id="benchmark-deblur-title">Motion deblurring</h3>
         <div class="table-scroll" role="region" aria-label="Motion deblurring benchmarks" tabindex="0">
-          <table class="benchmark-table">
-            <caption>Motion deblurring results for selected methods</caption>
+          <table class="benchmark-table" aria-labelledby="benchmark-deblur-title">
             <colgroup><col></colgroup>
             <colgroup span="2"></colgroup>
             <colgroup span="2"></colgroup>
@@ -201,11 +203,11 @@
           </table>
         </div>
         <p class="table-source">The paper evaluates the GoPro-trained XL model on both benchmarks. <a href="https://arxiv.org/pdf/2501.04486v2#page=11">Table 6 in the paper (p. 11)</a></p>
-      </div>
-      <div class="benchmark-panel" id="benchmark-desnow">
+      </section>
+      <section id="benchmark-desnow" class="task-row" aria-labelledby="benchmark-desnow-title">
+        <h3 id="benchmark-desnow-title">Desnowing</h3>
         <div class="table-scroll" role="region" aria-label="Desnowing benchmarks" tabindex="0">
-          <table class="benchmark-table">
-            <caption>Desnowing results for selected methods</caption>
+          <table class="benchmark-table" aria-labelledby="benchmark-desnow-title">
             <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
             <thead>
               <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Snow100K</th><th scope="colgroup" colspan="2">SRRS</th></tr>
@@ -221,7 +223,7 @@
           </table>
         </div>
         <p class="table-source">The paper reports a single pair of scores for each synthetic snow benchmark. <a href="https://arxiv.org/pdf/2501.04486v2#page=10">Table 5 in the paper (p. 10)</a></p>
-      </div>
+      </section>
     </section>
   </main>
   <footer><div class="wrap foot-inner"><a class="brand" href="#top">SYSU-FVL</a><span>MB-TaylorFormer V2</span><a href="#top">Back to top</a></div></footer>
