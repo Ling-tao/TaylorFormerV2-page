@@ -10,12 +10,12 @@
   let openItem;
   let opener;
 
-  function comparison(item, {expanded = false, featured = false, percent = 50} = {}) {
+  function comparison(item, {expanded = false, percent = 50} = {}) {
     const view = template.content.firstElementChild.cloneNode(true);
     const before = view.querySelector('.degraded');
     const after = view.querySelector('.restored');
     for (const [img, url, label] of [[before, item.before, 'Input'], [after, item.after, 'Restored']]) {
-      img.loading = featured || expanded ? 'eager' : 'lazy';
+      img.loading = expanded ? 'eager' : 'lazy';
       img.src = url;
       img.alt = label + ' — ' + item.title;
       img.width = item.width;
@@ -134,9 +134,6 @@
     section.querySelector('.next').addEventListener('click', () => showPage(page + 1));
     showPage(0);
   }
-  const featured = samples.desnow.find(item => item.name === 'L__school_night_01744');
-  document.getElementById('feature-view').replaceChildren(comparison(featured, {featured: true}));
-
   const nav = document.getElementById('section-nav');
   const navToggle = document.querySelector('.nav-toggle');
   const taskToggles = [...nav.querySelectorAll('.task-toggle')];

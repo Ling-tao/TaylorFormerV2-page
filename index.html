@@ -7,9 +7,9 @@
   <meta name="description" content="Explore MB-TaylorFormer V2 with SYSU-FVL. Compare image restoration examples and benchmark scores for dehazing, deraining, motion deblurring and desnowing.">
   <title>MB-TaylorFormer V2 · SYSU-FVL</title>
   <link rel="icon" href="mark.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="showcase-data.js?v=7"></script>
-  <script defer src="gallery.js?v=7"></script>
+  <script defer src="gallery.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#results">Skip to task comparisons</a>
@@ -53,20 +53,19 @@
   <main id="top">
     <section class="intro wrap" aria-labelledby="project"><h1 id="project">MB-TaylorFormer <em>V2</em></h1>
       <h2>Multi-scale image restoration</h2>
-      <p>A multi-branch transformer combines fine texture with wider scene context to remove haze, rain, motion blur and snow from a single image.</p>
     </section>
-    <section class="feature wrap" aria-labelledby="feature-title">
+    <section class="feature wrap" aria-labelledby="overview-film-title">
       <div class="feature-card">
-        <div class="feature-view" id="feature-view"><img class="initial-image" src="media/desnow/028-after.webp" alt="Restored night view of a blue footbridge"></div>
+        <video class="overview-film" controls playsinline preload="metadata" width="1280" height="720"
+               poster="media/overview/poster.webp" aria-labelledby="overview-film-title" aria-describedby="overview-film-summary">
+          <source src="media/overview/mb-taylorformer.mp4" type="video/mp4">
+          <a href="media/overview/mb-taylorformer.mp4">Open the overview film</a>
+        </video>
         <div class="feature-story">
-          <p class="eyebrow">Featured comparison</p>
-          <h2 id="feature-title">Blue footbridge <br>at night</h2>
-          <p class="feature-copy">Heavy snow covers the skyline and the illuminated rails. Drag the divider to see the bridge and the dome emerge.</p>
-          <div class="detail-study"><h3>Dome detail</h3><div class="detail-pair">
-            <figure><img src="figures/dome-input.png" alt="Input crop of the dome obscured by snow" width="144" height="110"><figcaption>Input</figcaption></figure>
-            <figure><img src="figures/dome-restored.png" alt="Restored crop of the same dome" width="144" height="110"><figcaption>Restored</figcaption></figure>
-          </div></div>
-          <p class="feature-meta">Snow100K <span>·</span> Heavy snow</p>
+          <p class="eyebrow">Overview film · 52 seconds</p>
+          <h2 id="overview-film-title">Through the weather</h2>
+          <p id="overview-film-summary">A moving divider shows how MB-TaylorFormer V2 restores a snowy sunset, rain-streaked pyramids, a hazy hillside gate and a motion-blurred shopping arcade.</p>
+          <p>Paired close-ups reveal finer details in a camel’s coat, the steel lattice of a glass pyramid, windows along a canal and the ridges of a painted shutter.</p>
         </div>
       </div>
     </section>
