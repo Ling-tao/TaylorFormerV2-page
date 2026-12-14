@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.461 --> 00:00:03.789
+How do you remove a rain streak
+without erasing a fine line?
+
+00:00:04.620 --> 00:00:07.991
+On this glass roof,
+rain and steel both look like thin lines.
+
+00:00:08.151 --> 00:00:12.716
+A small patch can be ambiguous.
+The wider view reveals a repeating pattern.
+
+00:00:13.537 --> 00:00:16.050
+Global attention can use that context
+
+00:00:16.050 --> 00:00:19.041
+by comparing every position
+with every other position.
+
+00:00:19.201 --> 00:00:20.740
+Double the width and height,
+
+00:00:20.740 --> 00:00:23.339
+and the number of comparisons
+grows sixteenfold.
+
+00:00:24.162 --> 00:00:29.900
+MB-TaylorFormer V2 tackles both problems
+in a four-stage encoder–decoder.
+
+00:00:30.060 --> 00:00:33.500
+The encoder gathers context
+at coarser resolutions.
+
+00:00:33.740 --> 00:00:36.930
+Skip connections carry fine detail
+back to the decoder.
+
+00:00:37.745 --> 00:00:42.097
+Within each stage, parallel branches
+examine the image at different scales.
+
+00:00:42.257 --> 00:00:45.170
+Deformable convolutions
+learn where to sample,
+
+00:00:45.170 --> 00:00:48.124
+so the receptive field can follow
+the shape of an edge.
+
+00:00:48.284 --> 00:00:51.910
+The network then selects and combines
+features from these branches.
+
+00:00:52.703 --> 00:00:55.285
+How can each branch
+see the whole image efficiently?
+
+00:00:55.445 --> 00:01:00.053
+Softmax uses an exponential
+to turn similarity into an attention weight.
+
+00:01:00.213 --> 00:01:03.740
+A first-order Taylor expansion
+tracks the curve near zero,
+
+00:01:03.740 --> 00:01:05.940
+but gives strong matches too little weight.
+
+00:01:06.537 --> 00:01:08.880
+Version two uses a nonlinear correction
+
+00:01:08.880 --> 00:01:11.273
+to approximate
+the missing higher-order terms.
+
+00:01:11.433 --> 00:01:14.070
+It changes the direction
+of query and key vectors
+
+00:01:14.070 --> 00:01:15.785
+while preserving their lengths.
+
+00:01:15.945 --> 00:01:20.766
+In this example, the strongest match
+gets almost the same weight as with softmax.
+
+00:01:21.578 --> 00:01:24.480
+The order of multiplication
+makes this affordable.
+
+00:01:24.640 --> 00:01:27.430
+The model combines keys and values first,
+
+00:01:27.430 --> 00:01:29.952
+then applies each query
+to that compact summary.
+
+00:01:30.112 --> 00:01:34.464
+At a fixed channel width, the work now grows
+linearly with the number of positions.
+
+00:01:36.002 --> 00:01:39.373
+Watch the sunset emerge
+as the model removes the snow.
+
+00:01:41.266 --> 00:01:45.192
+Here, rain streaks disappear
+while tracks in the sand remain visible.
+
+00:01:47.235 --> 00:01:50.265
+Through the haze, the gatehouse
+regains its deep red color.
+
+00:01:52.287 --> 00:01:56.213
+With motion blur reduced,
+the edges of the planters come into focus.
+
+00:01:57.370 --> 00:01:59.520
+The paper also tests denoising.
+
+00:01:59.820 --> 00:02:03.898
+Here, the model smooths the color patches
+while keeping their boundaries sharp.
+
+00:02:04.703 --> 00:02:09.280
+On the outdoor dehazing benchmark,
+the large model gains over one decibel
+
+00:02:09.280 --> 00:02:13.066
+in peak signal-to-noise ratio
+compared with version one.
+
+00:02:13.226 --> 00:02:15.466
+It does so with slightly fewer parameters.
+
+00:02:16.287 --> 00:02:20.191
+Back at the pyramid, the rain is gone
+and the steel lattice is intact.
+
+00:02:20.351 --> 00:02:22.760
+Multiple scales reveal the structure.
+
+00:02:22.930 --> 00:02:25.449
+Linear attention connects it
+across the image.

@@ -57,15 +57,17 @@
     <section class="feature wrap" aria-labelledby="overview-film-title">
       <div class="feature-card">
         <video class="overview-film" controls playsinline preload="metadata" width="1280" height="720"
-               poster="media/overview/poster.webp" aria-labelledby="overview-film-title" aria-describedby="overview-film-summary">
-          <source src="media/overview/mb-taylorformer.mp4" type="video/mp4">
-          <a href="media/overview/mb-taylorformer.mp4">Open the overview film</a>
+               poster="media/overview/poster.webp?v=2" aria-labelledby="overview-film-title" aria-describedby="overview-film-summary">
+          <source src="media/overview/mb-taylorformer.mp4?v=2" type="video/mp4">
+          <track kind="subtitles" label="English" srclang="en" src="media/overview/english.vtt">
+          <track kind="subtitles" label="简体中文" srclang="zh-Hans" src="media/overview/chinese.vtt">
+          <a href="media/overview/mb-taylorformer.mp4?v=2">Open the overview film</a>
         </video>
         <div class="feature-story">
-          <p class="eyebrow">Overview film · 52 seconds</p>
+          <p class="eyebrow">Overview film · 2 min 27 sec</p>
           <h2 id="overview-film-title">Through the weather</h2>
-          <p id="overview-film-summary">A moving divider shows how MB-TaylorFormer V2 restores a snowy sunset, rain-streaked pyramids, a hazy hillside gate and a motion-blurred shopping arcade.</p>
-          <p>Paired close-ups reveal finer details in a camel’s coat, the steel lattice of a glass pyramid, windows along a canal and the ridges of a painted shutter.</p>
+          <p id="overview-film-summary">On a glass roof, rain streaks and steel beams can look like the same thin lines. How does MB-TaylorFormer V2 tell them apart?</p>
+          <p>Follow the model from multi-scale sampling to Taylor attention, then see how it handles snow, rain, haze, motion blur and sensor noise.</p>
         </div>
       </div>
     </section>
