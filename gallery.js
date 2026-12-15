@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+  const citationCount = document.getElementById('citation-count');
+  fetch('https://api.openalex.org/works/W4409326045?select=cited_by_count')
+    .then(response => response.ok ? response.json() : null)
+    .then(work => {
+      if (!work || !Number.isSafeInteger(work.cited_by_count) || work.cited_by_count < 0) return;
+      citationCount.textContent = work.cited_by_count.toLocaleString('en-US');
+      citationCount.closest('a').title = 'View MB-TaylorFormer V2 on OpenAlex';
+    })
+    .catch(() => {
+      // The dated count in the HTML remains available when OpenAlex is offline.
+    });
+
   const samples = window.MB_SHOWCASE;
   const sections = [...document.querySelectorAll('#results .task-row')];
   const overlay = document.getElementById('lightbox');

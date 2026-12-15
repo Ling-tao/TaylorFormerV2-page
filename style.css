@@ -42,6 +42,12 @@ h1, h2, .task-row h3 { font-family: var(--serif) }
 .intro h1 { font-size: clamp(2.45rem,5.5vw,4.7rem); letter-spacing: -.058em; color: var(--wine); line-height: 1.06; font-weight: 700 }
 .intro h1 em { font-weight: 400; margin-left: -.075em }
 .intro h2 { font-size: clamp(1.2rem,2vw,1.67rem); letter-spacing: -.033em; line-height: 1.25; margin: .3rem 0 .66rem }
+.project-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: 1rem }
+.project-link { display: inline-flex; align-items: center; justify-content: center; gap: .48rem; padding: .6rem 1.1rem; min-height: 42px; border-radius: 2rem; font-size: .92rem; font-weight: 600; line-height: 1.25; white-space: nowrap; color: #fff; background: var(--ink) }
+.project-link svg { fill: currentColor }
+.project-link.citations { background: var(--wine); font-variant-numeric: tabular-nums }
+.project-link.citations:hover { background: var(--deep-wine) }
+.project-link.github:hover { background: #444147 }
 .feature { margin-bottom: clamp(1.8rem,3.4vw,3rem) }
 .feature-card { display: grid; background: #171619; grid-template-columns: minmax(0,1.95fr) minmax(260px,1fr); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: 0 5px 24px #2c1d200b }
 .overview-film { display: block; align-self: center; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #171619 }
